@@ -34,3 +34,13 @@ h2,
 h3 {
   font-family: var(--font-playfair), Georgia, serif;
 }
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

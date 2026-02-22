@@ -43,13 +43,13 @@ export function HomeContent() {
   return (
     <main className="bg-stone-50">
       {/* Hero Section - Sticky & Scaling */}
-      <section ref={heroRef} className="relative h-[120vh]">
+      <section ref={heroRef} className="relative h-[150vh] lg:h-[120vh]">
         <motion.div
           style={{ scale: heroScale, opacity: heroOpacity, y: heroY }}
-          className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#fdfbf9_100%)] px-4 sm:px-6 lg:px-8"
+          className="sticky top-0 flex h-screen flex-col items-center justify-start pt-28 pb-6 lg:justify-center lg:pt-0 lg:pb-0 overflow-hidden bg-[linear-gradient(180deg,#fff_0%,#fdfbf9_100%)] px-4 sm:px-6 lg:px-8"
         >
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
-            <div className="space-y-6">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:gap-10 lg:grid-cols-2 lg:items-center h-full lg:h-auto overflow-y-auto lg:overflow-visible no-scrollbar">
+            <div className="space-y-4 lg:space-y-6 shrink-0">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ export function HomeContent() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-                className="font-playfair text-5xl leading-[1.1] font-medium tracking-tight text-stone-900 sm:text-6xl lg:text-7xl"
+                className="font-playfair text-4xl leading-[1.1] font-medium tracking-tight text-stone-900 sm:text-5xl lg:text-7xl"
               >
                 Moda femenina con estilo auténtico.
               </motion.h1>
@@ -90,14 +90,14 @@ export function HomeContent() {
               </motion.div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 pb-10 lg:pb-0">
               {categories.slice(0, 4).map((category, index) => (
                 <Link key={category.id} href={`/shop?categoria=${category.id}`}>
                   <motion.article
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, delay: 0.4 + index * 0.1, ease: "easeOut" }}
-                    className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-stone-200 cursor-pointer transition-all hover:shadow-2xl hover:shadow-rose-900/10"
+                    className="group relative aspect-square lg:aspect-[4/5] overflow-hidden rounded-2xl lg:rounded-3xl bg-stone-200 cursor-pointer transition-all hover:shadow-2xl hover:shadow-rose-900/10"
                   >
                     <Image
                       src={CATEGORY_IMAGES[index % CATEGORY_IMAGES.length]}
